@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01T17:01:02.559712Z",
+  "_captured_run_id": "r_82d0fae01adf48508db5275a9c007ec9",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MYLIB.VG1_STACKED has 48 observations and 4 variables.",
+    "NOTE: PROC SGPLOT data=MYLIB.VG1_STACKED",
+    "NOTE: Deleting MYLIB.VG1_TMP (memtype=DATA)."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

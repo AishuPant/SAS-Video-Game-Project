@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_genre_region_sgplot",
+  "source_file": "VideoGame_Graphics_code_20.sas",
+  "source_blob_sha": "d1f47b960fb6b7d9ac70b022fb5d4ea189cc7639",
+  "source_commit": "8659f32cfec419d5d382ab29cead26ae241c6efb",
+  "notes": "Stacks the four regional sales columns with PROC TRANSPOSE and charts genre by region with PROC SGPLOT; the autoexec supplies a 12-row stand-in for VG1; libname paths changed to relative."
+}

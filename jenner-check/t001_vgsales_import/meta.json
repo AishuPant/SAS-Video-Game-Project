@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_vgsales_import",
+  "source_file": "VideoGame_code_20.sas",
+  "source_blob_sha": "4a0583baf466fb9546710aeb2682476d93469e10",
+  "source_commit": "8659f32cfec419d5d382ab29cead26ae241c6efb",
+  "notes": "PROC IMPORT of the vgsales CSV then PROC CONTENTS; a 10-row vgsales.csv is written by the autoexec; libname paths and the CSV path changed to relative."
+}
