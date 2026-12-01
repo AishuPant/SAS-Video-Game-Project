@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01T17:01:02.558609Z",
+  "_captured_run_id": "r_96b51a16f0604ff79f2432b7d5b3f2f1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC IMPORT datafile=vgsales.csv out=MYLIB.VIDEOGAMES",
+    "10 rows created in MYLIB.VIDEOGAMES from vgsales.csv.",
+    "NOTE: PROC CONTENTS data=MYLIB.VIDEOGAMES"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

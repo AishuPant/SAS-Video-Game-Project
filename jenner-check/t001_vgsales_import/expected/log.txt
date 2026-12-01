@@ -1,0 +1,53 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* write a small vgsales.csv (same columns as the VGChartz export) for the script to import */
+4          filename vgcsv "vgsales.csv";
+NOTE: Fileref VGCSV assigned to vgsales.csv.
+5          data _null_;
+6            file vgcsv;
+7            put 'Rank,Name,Platform,Year,Genre,Publisher,NA_Sales,EU_Sales,JP_Sales,Other_Sales,Global_Sales';
+8            put '1,Wii Sports,Wii,2006,Sports,Nintendo,41.49,29.02,3.77,8.46,82.74';
+9            put '2,Super Mario Bros.,NES,1985,Platform,Nintendo,29.08,3.58,6.81,0.77,40.24';
+10           put '3,Mario Kart Wii,Wii,2008,Racing,Nintendo,15.85,12.88,3.79,3.31,35.82';
+11           put '4,Wii Sports Resort,Wii,2009,Sports,Nintendo,15.75,11.01,3.28,2.96,33.0';
+12           put '5,Pokemon Red/Pokemon Blue,GB,1996,Role-Playing,Nintendo,11.27,8.89,10.22,1.0,31.37';
+13           put '6,Tetris,GB,1989,Puzzle,Nintendo,23.2,2.26,4.22,0.58,30.26';
+14           put '7,New Super Mario Bros.,DS,2006,Platform,Nintendo,11.38,9.23,6.5,2.9,30.01';
+15           put '8,Wii Play,Wii,2006,Misc,Nintendo,14.03,9.2,2.93,2.85,29.02';
+16           put '9,Duck Hunt,NES,1984,Shooter,Nintendo,26.93,0.63,0.28,0.47,28.31';
+17           put '10,Grand Theft Auto V,PS3,2013,Action,Take-Two Interactive,7.01,9.27,0.97,4.14,21.39';
+18         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref vgcsv (/tmp/work/r_96b51a16f0604ff79f2432b7d5b3f2f1/vgsales.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19
+20         /* create a libname for the course (read only) shared folder  */
+21         LIBNAME classlib ".";
+NOTE: Library CLASSLIB assigned path=..
+22         /* create a libname for my own created folder  */
+23         LIBNAME mylib ".";
+NOTE: Library MYLIB assigned path=..
+24         /* create a libname for my formats, and tell SAS to search for formats there */
+25         LIBNAME myfmts ".";
+NOTE: Library MYFMTS assigned path=..
+26         options fmtsearch = (myfmts);
+NOTE: Option FMTSEARCH changed to MYFMTS.
+27
+28         PROC IMPORT DATAFILE="vgsales.csv"
+29         	DBMS=CSV
+30         	OUT=mylib.videogames;
+31         	GETNAMES=YES;
+32         RUN;
+NOTE: PROC IMPORT datafile=vgsales.csv out=MYLIB.VIDEOGAMES
+
+10 rows created in MYLIB.VIDEOGAMES from vgsales.csv.
+NOTE: MYLIB.VIDEOGAMES data set was successfully created.
+33
+34         PROC CONTENTS DATA=mylib.videogames; RUN;
+NOTE: PROC CONTENTS data=MYLIB.VIDEOGAMES
+
